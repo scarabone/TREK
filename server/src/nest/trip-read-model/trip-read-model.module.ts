@@ -12,6 +12,7 @@ import { TodoModule } from '../todo/todo.module';
 import { TripMembersModule } from '../trip-members/trip-members.module';
 import { DayPlanMcp } from './day-plan.mcp';
 import { DayPlanService } from './day-plan.service';
+import { SavedFoodMcp, SavedFoodService } from './saved-food.mcp';
 import { TripReadModelService } from './trip-read-model.service';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { Module } from '@nestjs/common';
@@ -39,7 +40,8 @@ import { Module } from '@nestjs/common';
     AddonsModule,
   ],
   // DayPlanMcp: the day and booking reads a voice guide makes in place of the whole summary.
-  providers: [TripReadModelService, DayPlanService, DayPlanMcp],
+  // SavedFoodMcp: the saved restaurants, cafés and bakeries near a position, for the same guide.
+  providers: [TripReadModelService, DayPlanService, DayPlanMcp, SavedFoodService, SavedFoodMcp],
   exports: [TripReadModelService],
 })
 export class TripReadModelModule {}
